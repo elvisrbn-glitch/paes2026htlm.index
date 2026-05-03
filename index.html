@@ -782,6 +782,7 @@ body {
           <span class="res-det-lbl">% Logro</span>
         </div>
       </div>
+      <p id="sheets-indicator" style="font-size:13px;margin-bottom:1rem;min-height:20px;"></p>
       <div class="btns-final">
         <button class="btn-accion btn-primario" onclick="reiniciar()">Volver a intentar</button>
         <button class="btn-accion btn-secundario" onclick="verExplicacionesTodas()">Ver todas las explicaciones</button>
@@ -1294,6 +1295,54 @@ function actualizarStats() {
 }
 
 // ============================================================
+// GOOGLE SHEETS — URL DEL APPS SCRIPT
+// ============================================================
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx52zJ1QVKg00wdEkbA5N5GLMJ5Z0cyv8C-lRJWE6bt4dHb7DsWmzU0AjtJQwFalQFx3Q/exec';
+
+function enviarASheets(cor, total, pct) {
+  const now = new Date();
+  const fecha = now.toLocaleDateString('es-CL');
+  const hora  = now.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit'});
+
+  // Construir fila de respuestas: "A ✓", "B ✗", etc.
+  const respuestas = PREGUNTAS.map(p => {
+    const elegida = estadoResp[p.id] || '—';
+    const simbolo = elegida === p.ok ? '✓' : '✗';
+    return `${elegida} ${simbolo}`;
+  });
+
+  const payload = {
+    nombre: nombreActual,
+    fecha, hora,
+    correctas: cor,
+    incorrectas: total - cor,
+    porcentaje: pct,
+    respuestas
+  };
+
+  // Indicador de envío
+  const rf = document.getElementById('resultado-final');
+  const ind = document.getElementById('sheets-indicator');
+  ind.textContent = '⏳ Guardando en planilla...';
+  ind.style.color = '#f59e0b';
+
+  fetch(SHEETS_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    ind.textContent = '✅ Resultado guardado en la planilla del profesor';
+    ind.style.color = '#10b981';
+  })
+  .catch(() => {
+    ind.textContent = '⚠️ No se pudo guardar. Revisa tu conexión.';
+    ind.style.color = '#ef4444';
+  });
+}
+
+// ============================================================
 // RESULTADO FINAL
 // ============================================================
 function mostrarResultado() {
@@ -1303,6 +1352,7 @@ function mostrarResultado() {
   const pct = Math.round((cor/total)*100);
 
   guardarResultado(nombreActual, cor, total);
+  enviarASheets(cor, total, pct);
 
   const rf = document.getElementById('resultado-final');
   rf.style.display = 'block';
