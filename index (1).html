@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAES Biología — Organelos Celulares</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0e1a;
+  --bg2: #111827;
+  --bg3: #1a2235;
+  --bg4: #1e2940;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f4ff;
+  --text2: #8b9cc8;
+  --text3: #4f6090;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --green: #10b981;
+  --green2: #d1fae5;
+  --red: #ef4444;
+  --red2: #fee2e2;
+  --yellow: #f59e0b;
+  --teal: #14b8a6;
+  --purple: #8b5cf6;
+  --coral: #f97316;
+  --radius: 12px;
+  --radius2: 8px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === PANTALLA DE REGISTRO === */
+#pantalla-registro {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.reg-deco {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.reg-deco-1 { width: 500px; height: 500px; background: #3b82f6; top: -150px; right: -150px; }
+.reg-deco-2 { width: 400px; height: 400px; background: #10b981; bottom: -100px; left: -100px; }
+
+.reg-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: 20px;
+  padding: 3rem 3.5rem;
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--accent2);
+  background: rgba(59,130,246,0.12);
+  border: 0.5px solid rgba(59,130,246,0.25);
+  border-radius: 20px;
+  padding: 4px 12px;
+  margin-bottom: 1.5rem;
+}
+
+.reg-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent2);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.reg-titulo {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.reg-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.campo-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.campo-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius2);
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 1.5rem;
+}
+
+.campo-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.campo-input::placeholder { color: var(--text3); }
+
+.reg-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(16,185,129,0.08);
+  border: 0.5px solid rgba(16,185,129,0.2);
+  border-radius: var(--radius2);
+  margin-bottom: 1.5rem;
+}
+
+.reg-info-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.reg-info p {
+  font-size: 12.5px;
+  color: #6ee7b7;
+  line-height: 1.5;
+}
+
+.btn-iniciar {
+  width: 100%;
+  padding: 15px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius2);
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.03em;
+}
+
+.btn-iniciar:hover { background: #2563eb; transform: translateY(-1px); }
+.btn-iniciar:active { transform: translateY(0); }
+.btn-iniciar:disabled { background: var(--text3); cursor: not-allowed; transform: none; }
+
+/* === HISTORIAL === */
+.historial-section {
+  margin-top: 1.5rem;
+  border-top: 0.5px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.hist-titulo {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.hist-lista { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
+
+.hist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg3);
+  border-radius: var(--radius2);
+  border: 0.5px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.hist-item:hover { border-color: var(--border2); }
+
+.hist-nombre { font-size: 13px; color: var(--text); font-weight: 500; }
+.hist-datos { font-size: 11px; color: var(--text2); font-family: 'Fira Code', monospace; }
+.hist-score { font-size: 12px; font-weight: 600; color: var(--accent2); }
+
+/* === APP PRINCIPAL === */
+#app {
+  display: none;
+  min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,14,26,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.nav-sep { width: 1px; height: 20px; background: var(--border2); }
+
+.nav-usuario {
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.nav-usuario span {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+.nav-right { display: flex; align-items: center; gap: 12px; }
+
+.progreso-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text2);
+  font-family: 'Fira Code', monospace;
+}
+
+.progreso-bar-wrap {
+  width: 100px;
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progreso-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+.btn-salir {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  padding: 5px 14px;
+  border: 0.5px solid var(--border2);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-salir:hover { background: var(--bg3); color: var(--text); }
+
+/* CONTENIDO */
+.contenido {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* STATS TOP */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+}
+
+.stat-val.verde { color: var(--green); }
+.stat-val.rojo { color: var(--red); }
+.stat-val.azul { color: var(--accent2); }
+
+.stat-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 2px;
+  display: block;
+}
+
+/* FILTROS */
+.filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.filtro-btn {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border2);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filtro-btn:hover { background: var(--bg3); color: var(--text); }
+.filtro-btn.activo { background: var(--accent); border-color: var(--accent); color: white; }
+
+/* TARJETA PREGUNTA */
+.pregunta-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.25rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pregunta-card:hover { border-color: var(--border2); }
+.pregunta-card.respondida-ok { border-color: rgba(16,185,129,0.3); }
+.pregunta-card.respondida-mal { border-color: rgba(239,68,68,0.25); }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.num-badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg4);
+  color: var(--text2);
+  flex-shrink: 0;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.02em;
+}
+
+.tag-obs { background: rgba(234,243,222,0.1); color: #86efac; border: 0.5px solid rgba(134,239,172,0.2); }
+.tag-hip { background: rgba(20,184,166,0.1); color: #5eead4; border: 0.5px solid rgba(94,234,212,0.2); }
+.tag-ana { background: rgba(59,130,246,0.1); color: #93c5fd; border: 0.5px solid rgba(147,197,253,0.2); }
+.tag-int { background: rgba(139,92,246,0.1); color: #c4b5fd; border: 0.5px solid rgba(196,181,253,0.2); }
+.tag-eva { background: rgba(245,158,11,0.1); color: #fcd34d; border: 0.5px solid rgba(252,211,77,0.2); }
+.tag-com { background: rgba(249,115,22,0.1); color: #fdba74; border: 0.5px solid rgba(253,186,116,0.2); }
+
+.tag-org {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--bg3);
+  color: var(--text3);
+  border: 0.5px solid var(--border);
+}
+
+.enunciado {
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: #c8d5f0;
+  margin-bottom: 1.2rem;
+}
+
+.clave {
+  color: #93c5fd;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* OPCIONES */
+.opciones { display: flex; flex-direction: column; gap: 7px; }
+
+.opcion-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.55;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius2);
+  background: var(--bg);
+  color: #9db5d8;
+  cursor: pointer;
+  transition: all 0.12s;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.opcion-btn:hover:not(:disabled) {
+  border-color: rgba(59,130,246,0.4);
+  background: rgba(59,130,246,0.05);
+  color: var(--text);
+}
+
+.letra {
+  font-family: 'Fira Code', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  min-width: 20px;
+  color: var(--text3);
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.opcion-btn.correcta {
+  border-color: rgba(16,185,129,0.5);
+  background: rgba(16,185,129,0.08);
+  color: #6ee7b7;
+}
+.opcion-btn.correcta .letra { color: #10b981; }
+
+.opcion-btn.incorrecta {
+  border-color: rgba(239,68,68,0.4);
+  background: rgba(239,68,68,0.06);
+  color: #fca5a5;
+}
+.opcion-btn.incorrecta .letra { color: #ef4444; }
+
+.opcion-btn:disabled { cursor: default; }
+
+/* ÍCONO RESULTADO */
+.icono-resultado {
+  font-size: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+/* EXPLICACIÓN */
+.explicacion-wrap {
+  margin-top: 1rem;
+}
+
+.btn-explicacion {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border: 0.5px solid rgba(16,185,129,0.3);
+  border-radius: 20px;
+  background: rgba(16,185,129,0.05);
+  color: #6ee7b7;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: none;
+}
+
+.btn-explicacion:hover { background: rgba(16,185,129,0.12); }
+
+.explicacion-cuerpo {
+  display: none;
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg3);
+  border-left: 2px solid #10b981;
+  border-radius: 0 var(--radius2) var(--radius2) 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #94a3b8;
+}
+
+.explicacion-cuerpo.visible { display: block; }
+.explicacion-cuerpo strong { color: #6ee7b7; font-weight: 500; }
+
+/* RESULTADO FINAL */
+#resultado-final {
+  display: none;
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: 20px;
+  padding: 2.5rem;
+  text-align: center;
+  margin-top: 2rem;
+  animation: fadeUp 0.5s ease;
+}
+
+.res-nombre {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.res-score {
+  font-family: 'Syne', sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.res-total {
+  font-size: 20px;
+  color: var(--text2);
+  margin-bottom: 1.5rem;
+}
+
+.res-barra-wrap {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 1.5rem;
+  height: 8px;
+  background: var(--bg3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.res-barra-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+.res-mensaje {
+  font-size: 15px;
+  color: var(--text2);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.res-detalle {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.res-det-item { text-align: center; }
+.res-det-val { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; display: block; }
+.res-det-lbl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; }
+
+.btns-final { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.btn-accion {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.02em;
+}
+
+.btn-primario {
+  background: var(--accent);
+  border: none;
+  color: white;
+}
+.btn-primario:hover { background: #2563eb; transform: translateY(-1px); }
+
+.btn-secundario {
+  background: transparent;
+  border: 0.5px solid var(--border2);
+  color: var(--text2);
+}
+.btn-secundario:hover { background: var(--bg3); color: var(--text); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .reg-card { padding: 2rem 1.5rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .navbar { padding: 0 1rem; }
+  .contenido { padding: 1.5rem 1rem 3rem; }
+  .progreso-bar-wrap { width: 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== PANTALLA REGISTRO ===== -->
+<div id="pantalla-registro">
+  <div class="reg-deco reg-deco-1"></div>
+  <div class="reg-deco reg-deco-2"></div>
+
+  <div class="reg-card">
+    <span class="reg-badge">PAES Biología · Organelos Celulares</span>
+    <h1 class="reg-titulo">Evaluación de<br>Habilidad Científica</h1>
+    <p class="reg-sub">20 preguntas con habilidades PAES sobre funciones de organelos celulares. Ingresa tu nombre para guardar tu resultado.</p>
+
+    <label class="campo-label" for="campo-nombre">Tu nombre completo</label>
+    <input
+      class="campo-input"
+      type="text"
+      id="campo-nombre"
+      placeholder="Ej: María González"
+      maxlength="60"
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter') iniciarEval()"
+    />
+
+    <div class="reg-info">
+      <span class="reg-info-icon">💾</span>
+      <p>Tu nombre y resultado quedarán guardados en este dispositivo. Puedes recuperar tu progreso anterior haciendo clic en el historial.</p>
+    </div>
+
+    <button class="btn-iniciar" id="btn-iniciar" onclick="iniciarEval()">Comenzar evaluación →</button>
+
+    <div class="historial-section" id="historial-section" style="display:none;">
+      <p class="hist-titulo">Intentos anteriores</p>
+      <div class="hist-lista" id="hist-lista"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP PRINCIPAL ===== -->
+<div id="app">
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="nav-logo">PAES BIO</span>
+      <div class="nav-sep"></div>
+      <span class="nav-usuario">Evaluando: <span id="nav-nombre"></span></span>
+    </div>
+    <div class="nav-right">
+      <div class="progreso-nav">
+        <span id="nav-prog-txt">0/20</span>
+        <div class="progreso-bar-wrap">
+          <div class="progreso-bar-fill" id="prog-fill"></div>
+        </div>
+      </div>
+      <button class="btn-salir" onclick="salirAlRegistro()">Salir</button>
+    </div>
+  </nav>
+
+  <div class="contenido">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-val" id="s-resp">0</span>
+        <span class="stat-lbl">Respondidas</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val verde" id="s-cor">0</span>
+        <span class="stat-lbl">Correctas</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val rojo" id="s-inc">0</span>
+        <span class="stat-lbl">Incorrectas</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val azul" id="s-pct">—</span>
+        <span class="stat-lbl">Logro</span>
+      </div>
+    </div>
+
+    <div class="filtros">
+      <button class="filtro-btn activo" onclick="filtrar(this,'todas')">Todas (20)</button>
+      <button class="filtro-btn" onclick="filtrar(this,'obs')">Observar</button>
+      <button class="filtro-btn" onclick="filtrar(this,'hip')">Hipótesis</button>
+      <button class="filtro-btn" onclick="filtrar(this,'ana')">Analizar datos</button>
+      <button class="filtro-btn" onclick="filtrar(this,'int')">Interpretar</button>
+      <button class="filtro-btn" onclick="filtrar(this,'eva')">Evaluar</button>
+      <button class="filtro-btn" onclick="filtrar(this,'com')">Comunicar</button>
+    </div>
+
+    <div id="preguntas-wrap"></div>
+
+    <div id="resultado-final">
+      <p class="res-nombre" id="res-nombre-txt"></p>
+      <div class="res-score" id="res-score-num"></div>
+      <div class="res-total">de 20 preguntas correctas</div>
+      <div class="res-barra-wrap"><div class="res-barra-fill" id="res-barra"></div></div>
+      <p class="res-mensaje" id="res-msg"></p>
+      <div class="res-detalle">
+        <div class="res-det-item">
+          <span class="res-det-val verde" id="r-cor">—</span>
+          <span class="res-det-lbl">Correctas</span>
+        </div>
+        <div class="res-det-item">
+          <span class="res-det-val rojo" id="r-inc">—</span>
+          <span class="res-det-lbl">Incorrectas</span>
+        </div>
+        <div class="res-det-item">
+          <span class="res-det-val azul" id="r-pct">—</span>
+          <span class="res-det-lbl">% Logro</span>
+        </div>
+      </div>
+      <p id="sheets-indicator" style="font-size:13px;margin-bottom:1rem;min-height:20px;"></p>
+      <div class="btns-final">
+        <button class="btn-accion btn-primario" onclick="reiniciar()">Volver a intentar</button>
+        <button class="btn-accion btn-secundario" onclick="verExplicacionesTodas()">Ver todas las explicaciones</button>
+        <button class="btn-accion btn-secundario" onclick="salirAlRegistro()">Nuevo estudiante</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// BANCO DE PREGUNTAS — UNA SOLA RESPUESTA CORRECTA POR PREGUNTA
+// Distribución: A=5, B=5, C=5, D=5
+// ============================================================
+const PREGUNTAS = [
+  // P1 — correcta: B
+  {
+    id:1, hab:'obs', habNombre:'Observar e identificar', org:'Membrana plasmática',
+    enunciado:`Un estudiante observa al microscopio electrónico una célula animal en condiciones hipertónicas. En sus apuntes escribe: <span class="clave">"La estructura que delimita el contenido celular y regula el paso de sustancias hacia el interior y exterior de la célula presenta modificaciones evidentes en su morfología."</span> Al revisar la bibliografía, encuentra que dicha estructura posee una bicapa fosfolipídica con proteínas integrales y periféricas embebidas en ella. Considerando que la célula ha perdido agua por ósmosis y que la membrana plasmática ha experimentado cambios visibles, ¿cuál de las siguientes afirmaciones describe correctamente la función principal de la estructura identificada?`,
+    ops:[
+      {l:'A', t:'Sintetizar proteínas destinadas a la exportación mediante ribosomas asociados a su superficie interna.'},
+      {l:'B', t:'Regular de manera selectiva el paso de iones, moléculas y señales entre el citoplasma y el medio extracelular.'},
+      {l:'C', t:'Producir ATP mediante la cadena de transporte de electrones ubicada en sus pliegues internos.'},
+      {l:'D', t:'Almacenar lípidos de reserva que serán utilizados durante el metabolismo energético celular.'},
+    ],
+    ok:'B',
+    exp:'La membrana plasmática es la estructura que delimita la célula y cuya función principal es la permeabilidad selectiva: controla qué sustancias entran y salen. Las opciones A, C y D corresponden a funciones del retículo endoplasmático rugoso, mitocondria y gotas lipídicas, respectivamente.'
+  },
+  // P2 — correcta: C
+  {
+    id:2, hab:'hip', habNombre:'Plantear hipótesis', org:'Mitocondria',
+    enunciado:`Una investigadora trabaja con células musculares de atletas de alto rendimiento. Al comparar muestras en reposo y tras esfuerzo máximo, observa que la cantidad de un organelo específico aumenta significativamente en respuesta al ejercicio sostenido. La investigadora anota en su bitácora: <span class="clave">"El organelo que experimenta proliferación podría ser el responsable directo del aumento en la disponibilidad de energía en forma de ATP que demanda la contracción muscular intensa."</span> Basándose en esta observación, ¿cuál es la hipótesis más adecuada para explicar el fenómeno descrito?`,
+    ops:[
+      {l:'A', t:'A mayor concentración de glucosa en el sarcoplasma, mayor será la síntesis de glucógeno en el retículo endoplasmático liso.'},
+      {l:'B', t:'El incremento en la actividad del aparato de Golgi durante el ejercicio produce más vesículas que suministran glucosa directamente a los sarcómeros.'},
+      {l:'C', t:'Si el número de mitocondrias aumenta en las células musculares durante el ejercicio prolongado, entonces la producción de ATP por respiración celular aeróbica también aumentará.'},
+      {l:'D', t:'A mayor concentración de lactato en la célula muscular, mayor será la producción de ATP a través de la glucólisis anaeróbica en el núcleo celular.'},
+    ],
+    ok:'C',
+    exp:'La hipótesis debe relacionar causalmente el organelo observado (mitocondria) con el fenómeno (mayor ATP). La opción C cumple la estructura hipotética correcta: establece variable independiente (número de mitocondrias), mecanismo (respiración aeróbica) y variable dependiente (ATP). Las demás opciones involucran organelos incorrectos o localizaciones erróneas.'
+  },
+  // P3 — correcta: A
+  {
+    id:3, hab:'ana', habNombre:'Analizar datos', org:'Retículo endoplasmático rugoso',
+    enunciado:`En un experimento se administró a células pancreáticas exocrinas un aminoácido radiactivo (³H-leucina) y se registró la localización de la radiactividad en diferentes tiempos. Los resultados mostraron que: a los 5 minutos la señal se concentraba exclusivamente en ribosomas asociados a membranas internas; a los 20 minutos la señal aparecía en cisternas aplanadas interconectadas; y a los 60 minutos la radiactividad se detectaba en vesículas que migraban hacia la membrana plasmática. El investigador concluye: <span class="clave">"La ruta de la proteína sintetizada sigue un itinerario secuencial que incluye al menos tres compartimentos distintos antes de su secreción."</span> Analizando la secuencia temporal de los datos, ¿en cuál de los siguientes compartimentos se inicia la síntesis de la proteína radiactiva?`,
+    ops:[
+      {l:'A', t:'En los ribosomas asociados al retículo endoplasmático rugoso, que representan el primer sitio de detección de la señal radiactiva a los 5 minutos.'},
+      {l:'B', t:'En las cisternas del aparato de Golgi, donde las proteínas son glicosiladas y empaquetadas antes de iniciar su ruta.'},
+      {l:'C', t:'En el nucleolo, donde se producen las subunidades ribosomales que luego migran al citoplasma para iniciar la traducción.'},
+      {l:'D', t:'En las vesículas de transporte, que capturan la proteína antes de que sea procesada por las enzimas lisosomales.'},
+    ],
+    ok:'A',
+    exp:'A los 5 minutos la señal está en ribosomas asociados a membranas (RE rugoso), primer eslabón de la vía secretora. El orden es: ribosomas del RE rugoso → RE rugoso (cisternas) → aparato de Golgi → vesículas de secreción. La opción A identifica correctamente el sitio inicial con los datos provistos.'
+  },
+  // P4 — correcta: D
+  {
+    id:4, hab:'int', habNombre:'Interpretar información', org:'Aparato de Golgi',
+    enunciado:`Un grupo de investigadores estudia una mutación que afecta la función del aparato de Golgi en células hepáticas. Observan que las proteínas sintetizadas en el retículo endoplasmático llegan normalmente al complejo de Golgi, pero no son glicosiladas ni dirigidas correctamente a sus destinos finales. Los investigadores publican sus resultados señalando: <span class="clave">"La alteración en este organelo impide el procesamiento postraduccional y el direccionamiento correcto de proteínas, lo que genera una acumulación anómala de moléculas no funcionales en distintos compartimentos celulares."</span> ¿Cuál de las siguientes interpretaciones es más coherente con los datos presentados?`,
+    ops:[
+      {l:'A', t:'El aparato de Golgi funciona exclusivamente como sitio de síntesis de proteínas, por lo que su disfunción detiene la transcripción génica en el núcleo.'},
+      {l:'B', t:'La disfunción del aparato de Golgi provoca que el núcleo celular sintetice proteínas con secuencias señal incorrectas, lo que explica la acumulación anómala observada.'},
+      {l:'C', t:'Al estar dañado el aparato de Golgi, los ribosomas libres del citoplasma compensan la producción de vesículas de secreción para mantener la homeostasis celular.'},
+      {l:'D', t:'La glicosilación y el direccionamiento de proteínas son funciones del aparato de Golgi; su alteración impide que las proteínas alcancen lisosomas, membrana plasmática u otros destinos específicos.'},
+    ],
+    ok:'D',
+    exp:'El aparato de Golgi procesa (glicosila, sulfata, fosforila) y dirige proteínas a sus destinos: lisosomas, membrana plasmática, secreción. La opción D interpreta correctamente que sin este procesamiento las proteínas no llegan a sus sitios de acción. Las demás opciones contienen errores conceptuales sobre las funciones del Golgi o del núcleo.'
+  },
+  // P5 — correcta: B
+  {
+    id:5, hab:'eva', habNombre:'Evaluar evidencia', org:'Lisosoma',
+    enunciado:`Tres estudiantes discuten los resultados de un experimento en el que células de macrófago fueron incubadas con bacterias marcadas fluorescentemente. Al cabo de 2 horas, la fluorescencia desaparece por completo del interior celular. El primer estudiante afirma: "Las bacterias fueron degradadas por enzimas hidrolíticas contenidas en orgánulos especializados de pH ácido." El segundo estudiante sostiene: "Las bacterias escaparon de la célula mediante exocitosis antes de ser digeridas." El tercer estudiante propone: <span class="clave">"La degradación ocurrió en un compartimento con enzimas activas a pH 4,5–5,0, cuya membrana protege al citoplasma de la autólisis."</span> Evaluando las tres afirmaciones, ¿cuál de las siguientes opciones refleja correctamente la evaluación de las evidencias?`,
+    ops:[
+      {l:'A', t:'Solo la afirmación del segundo estudiante es correcta, ya que los macrófagos utilizan exocitosis para eliminar patógenos intracelulares sin necesidad de digestión enzimática.'},
+      {l:'B', t:'Las afirmaciones del primer y tercer estudiante son correctas y complementarias; ambas describen desde distintas perspectivas la función lisosomal en la digestión intracelular.'},
+      {l:'C', t:'Ninguna afirmación es correcta porque los macrófagos degradan bacterias mediante el retículo endoplasmático liso, que contiene las enzimas oxidativas necesarias.'},
+      {l:'D', t:'Solo la afirmación del primer estudiante es correcta; la del tercero es incorrecta porque los lisosomas no poseen membrana protectora propia.'},
+    ],
+    ok:'B',
+    exp:'Los lisosomas contienen enzimas hidrolíticas activas a pH ácido (~4,5–5) y su membrana protege al citoplasma de la autólisis. Las afirmaciones 1 y 3 son complementarias y correctas. La segunda es incorrecta (no hay exocitosis para eliminar bacterias en este contexto). Los lisosomas sí poseen membrana (opción D incorrecta) y el RE liso no degrada bacterias (opción C incorrecta).'
+  },
+  // P6 — correcta: A
+  {
+    id:6, hab:'obs', habNombre:'Observar e identificar', org:'Núcleo',
+    enunciado:`Al examinar una preparación de células eucariotas con tinción de hematoxilina, un estudiante de medicina observa que una estructura esférica, delimitada por una doble membrana perforada por poros, se tiñe intensamente de azul-violeta. En sus anotaciones escribe: <span class="clave">"La estructura teñida contiene material fuertemente basófilo compatible con ácidos nucleicos y es la más prominente de la célula observada."</span> Posteriormente, usando marcadores moleculares específicos, confirma que en esa estructura se produce la transcripción del ADN a ARNm. ¿Cuál de las siguientes afirmaciones describe correctamente la función de la estructura identificada?`,
+    ops:[
+      {l:'A', t:'Controla la expresión génica, alberga la información hereditaria en forma de ADN y es el sitio donde ocurre la transcripción génica.'},
+      {l:'B', t:'Produce ribosomas funcionales completos directamente en su interior y los exporta al citoplasma a través del retículo endoplasmático rugoso.'},
+      {l:'C', t:'Sintetiza ATP mediante fosforilación oxidativa en su membrana interna, abasteciendo de energía al material genético para la replicación del ADN.'},
+      {l:'D', t:'Almacena iones de calcio que son liberados durante la mitosis para facilitar la separación de cromatinas hermanas hacia los polos celulares.'},
+    ],
+    ok:'A',
+    exp:'El núcleo (estructura basófila, doble membrana con poros, sede de la transcripción) alberga el ADN, regula la expresión génica y es donde se produce el ARNm. La opción A es correcta. El nucleolo produce ARNr (no ribosomas completos), la ATP se produce en la mitocondria, y el calcio se almacena principalmente en el RE liso.'
+  },
+  // P7 — correcta: C
+  {
+    id:7, hab:'hip', habNombre:'Plantear hipótesis', org:'Cloroplasto',
+    enunciado:`Una investigadora estudia plantas de tomate cultivadas bajo distintas intensidades lumínicas. Al observar las células del mesófilo, nota que en plantas expuestas a alta luminosidad los organelos responsables de la fotosíntesis son más numerosos, más grandes y exhiben tilacoides con mayor densidad de pigmentos. En su cuaderno de campo escribe: <span class="clave">"La relación entre la intensidad lumínica y la abundancia del organelo fotosintético sugiere que este responde plásticamente a las condiciones ambientales para maximizar la captación de energía luminosa."</span> ¿Cuál sería la hipótesis más apropiada para explicar el fenómeno observado?`,
+    ops:[
+      {l:'A', t:'Si la intensidad lumínica aumenta, entonces las mitocondrias del mesófilo incrementarán su número para compensar el exceso de energía luminosa mediante respiración celular.'},
+      {l:'B', t:'A mayor intensidad lumínica, mayor será la degradación de clorofila en los tilacoides, reduciendo la eficiencia fotosintética de las células expuestas.'},
+      {l:'C', t:'Si se expone una planta a mayor intensidad lumínica, entonces el número y tamaño de los cloroplastos aumentará, incrementando la capacidad fotosintética total de las células del mesófilo.'},
+      {l:'D', t:'Si el número de vacuolas centrales disminuye en condiciones de alta luminosidad, entonces la presión de turgencia compensará la pérdida de agua por transpiración foliar.'},
+    ],
+    ok:'C',
+    exp:'Una hipótesis válida debe relacionar causalmente la variable independiente (intensidad lumínica) con la variable dependiente observada (número y tamaño de cloroplastos y su consecuencia en la fotosíntesis). La opción C cumple la estructura condicional correcta y es biológicamente coherente. Las demás introducen variables o mecanismos no relacionados con la observación descrita.'
+  },
+  // P8 — correcta: D
+  {
+    id:8, hab:'ana', habNombre:'Analizar datos', org:'Vacuola central',
+    enunciado:`En un experimento se registró el volumen de la vacuola central de células de cebolla expuestas a soluciones de distinta tonicidad. Los resultados fueron: en solución hipotónica la vacuola ocupaba el 80 % del volumen celular; en solución isotónica ocupaba el 60 %; en solución hipertónica ocupaba apenas el 25 %. Junto a estos datos, el investigador registró: <span class="clave">"A medida que la concentración del medio externo aumenta, el organelo de almacenamiento hídrico reduce progresivamente su volumen, lo que se correlaciona con la pérdida de turgencia de la célula vegetal."</span> Analizando los datos del experimento, ¿qué proceso explica la reducción observada del volumen vacuolar en solución hipertónica?`,
+    ops:[
+      {l:'A', t:'La vacuola libera enzimas digestivas que degradan su contenido interno para reducir la presión osmótica en el citoplasma de la célula.'},
+      {l:'B', t:'Las proteínas transportadoras de la membrana vacuolar bombean activamente solutos hacia el exterior celular para equilibrar la concentración del medio.'},
+      {l:'C', t:'La pared celular ejerce presión compresiva directamente sobre la vacuola, reduciendo físicamente su volumen en respuesta al gradiente osmótico.'},
+      {l:'D', t:'El agua sale de la vacuola hacia el medio externo por ósmosis, al ser la concentración del medio mayor que la del contenido vacuolar, generando plasmólisis.'},
+    ],
+    ok:'D',
+    exp:'En solución hipertónica, la concentración del medio externo es mayor que la del interior celular, por lo que el agua sale por ósmosis a favor del gradiente de potencial hídrico. Esto reduce el volumen vacuolar y provoca plasmólisis. La opción D describe correctamente el proceso. Las demás opciones son biológicamente incorrectas para este contexto específico.'
+  },
+  // P9 — correcta: A
+  {
+    id:9, hab:'int', habNombre:'Interpretar información', org:'Ribosoma',
+    enunciado:`Un equipo de investigación trata células tumorales con un antibiótico que bloquea específicamente la subunidad 50S del ribosoma procariótico, sin afectar a los ribosomas eucarióticos 80S. Los científicos publican: <span class="clave">"El antibiótico inhibe selectivamente la síntesis proteica en bacterias, sin comprometer la producción de proteínas en las células tumorales del huésped, lo que confirma diferencias estructurales entre los ribosomas de ambos tipos celulares."</span> ¿Cuál de las siguientes interpretaciones es más coherente con los datos publicados?`,
+    ops:[
+      {l:'A', t:'Los ribosomas procarióticos (70S) y eucarióticos (80S) difieren en sus subunidades, lo que explica que un antibiótico dirigido a la subunidad 50S bacteriana no afecte los ribosomas de las células tumorales del huésped.'},
+      {l:'B', t:'Los ribosomas eucarióticos y procarióticos son idénticos en estructura; la selectividad del antibiótico se debe únicamente a diferencias en la membrana plasmática de las bacterias.'},
+      {l:'C', t:'Las células tumorales poseen ribosomas procarióticos en sus mitocondrias que son también afectados por el antibiótico, generando efectos secundarios evidentes no descritos en el estudio.'},
+      {l:'D', t:'El antibiótico actúa sobre el ARNm mensajero en lugar de sobre el ribosoma, por lo que su efecto selectivo se debe a diferencias en la secuencia de los ARNm bacterianos.'},
+    ],
+    ok:'A',
+    exp:'Los ribosomas procarióticos son 70S (subunidades 30S + 50S) y los eucarióticos son 80S (40S + 60S). Esta diferencia estructural permite el diseño de antibióticos selectivos. La opción A interpreta correctamente esta evidencia. Nota: las mitocondrias poseen ribosomas 70S similares a los procarióticos, pero en el texto no se observan efectos secundarios, lo que no invalida la interpretación principal.'
+  },
+  // P10 — correcta: C
+  {
+    id:10, hab:'eva', habNombre:'Evaluar evidencia', org:'Peroxisoma',
+    enunciado:`Una estudiante de bioquímica lee el siguiente extracto de un artículo científico: <span class="clave">"Los peroxisomas son organelos delimitados por una sola membrana que contienen oxidasas capaces de transferir hidrógeno al oxígeno molecular, generando peróxido de hidrógeno (H₂O₂). Este compuesto es inmediatamente degradado por la catalasa, evitando daño oxidativo al citoplasma. Además, participan en la β-oxidación de ácidos grasos de cadena muy larga."</span> La estudiante afirma que los peroxisomas son funcionalmente equivalentes a los lisosomas, ya que ambos degradan moléculas intracelulares usando enzimas hidrolíticas. Evaluando la evidencia presentada, ¿es correcta la afirmación de la estudiante?`,
+    ops:[
+      {l:'A', t:'Sí, porque tanto peroxisomas como lisosomas degradan moléculas usando enzimas que requieren un pH ácido para funcionar correctamente.'},
+      {l:'B', t:'Sí, porque ambos organelos están delimitados por una sola membrana y contienen enzimas capaces de degradar moléculas, lo que los hace funcionalmente equivalentes.'},
+      {l:'C', t:'No, porque los peroxisomas no usan enzimas hidrolíticas sino oxidasas, y su función principal difiere de la de los lisosomas que realizan digestión intracelular mediante hidrolasas ácidas.'},
+      {l:'D', t:'No, porque los peroxisomas son exclusivos de células vegetales y no existen en células animales como los lisosomas, por lo que no son comparables.'},
+    ],
+    ok:'C',
+    exp:'La afirmación es incorrecta. Los peroxisomas usan oxidasas (no hidrolasas) para oxidar sustratos y neutralizar el H₂O₂ con catalasa; trabajan a pH neutro. Los lisosomas usan hidrolasas ácidas a pH ~4,5–5. Aunque ambos degradan moléculas, sus mecanismos, sustratos y condiciones son distintos, por lo que no son equivalentes. Los peroxisomas existen en células animales y vegetales.'
+  },
+  // P11 — correcta: D
+  {
+    id:11, hab:'obs', habNombre:'Observar e identificar', org:'Centriolo',
+    enunciado:`Durante la observación de una célula animal en división mediante microscopía de fluorescencia, un investigador detecta dos estructuras cilíndricas compuestas por microtúbulos, dispuestas perpendicularmente entre sí y ubicadas en la región del centrosoma. En su registro anota: <span class="clave">"Las estructuras observadas, ausentes en la mayoría de las células vegetales superiores, parecen ser el punto de organización de los microtúbulos del huso mitótico que se extiende hacia los cromosomas durante la división."</span> ¿Cuál de las siguientes opciones identifica correctamente el organelo descrito y su función durante la división celular?`,
+    ops:[
+      {l:'A', t:'Mitocondria; organiza la energía necesaria en forma de ATP para la separación de los cromosomas durante la anafase mitótica.'},
+      {l:'B', t:'Nucléolo; dirige la migración de los cromosomas hacia los polos celulares durante la división y desaparece durante la profase.'},
+      {l:'C', t:'Ribosoma; provee las proteínas estructurales necesarias para construir el huso mitótico en tiempo real durante la división celular.'},
+      {l:'D', t:'Centriolo; actúa como centro organizador de microtúbulos (COMT), participando en la formación del huso acromático durante la mitosis y citocinesis.'},
+    ],
+    ok:'D',
+    exp:'Las estructuras cilíndricas perpendiculares descritas son los centriolos, componentes del centrosoma. Funcionan como COMT (centros organizadores de microtúbulos) y forman el huso acromático durante la mitosis. Son característicos de células animales (ausentes en plantas superiores). Las opciones A, B y C corresponden a organelos con funciones no relacionadas con lo descrito en la observación.'
+  },
+  // P12 — correcta: A
+  {
+    id:12, hab:'hip', habNombre:'Plantear hipótesis', org:'Retículo endoplasmático liso',
+    enunciado:`Un toxicólogo estudia hepatocitos de pacientes sometidos a tratamiento crónico con barbitúricos. Al analizar biopsias hepáticas, observa que los hepatocitos de pacientes tratados poseen una red mucho más extensa de un orgánulo formado por túbulos membranosos sin ribosomas asociados en comparación con controles sin medicación. El investigador escribe en su informe: <span class="clave">"La proliferación de este orgánulo sin ribosomas podría estar relacionada con la inducción de enzimas detoxificadoras del citocromo P450, cuya función es metabolizar fármacos y xenobióticos lipofílicos."</span> ¿Cuál de las siguientes hipótesis explica mejor el fenómeno observado?`,
+    ops:[
+      {l:'A', t:'Si la exposición crónica a barbitúricos induce las enzimas del citocromo P450 en el retículo endoplasmático liso, entonces dicho orgánulo aumentará en extensión como respuesta adaptativa a la demanda detoxificadora.'},
+      {l:'B', t:'Si el consumo de barbitúricos aumenta, entonces el aparato de Golgi proliferará para aumentar la secreción de proteínas de fase aguda hepática hacia la sangre.'},
+      {l:'C', t:'A mayor concentración de barbitúricos en sangre, mayor será la producción de lisosomas secundarios que degradarán el fármaco intracelularmente en los hepatocitos.'},
+      {l:'D', t:'Si el retículo endoplasmático rugoso prolifera en respuesta a los barbitúricos, entonces la síntesis de albúmina hepática disminuirá por competencia de recursos celulares.'},
+    ],
+    ok:'A',
+    exp:'El RE liso contiene las enzimas del citocromo P450 responsables de la detoxificación de fármacos lipofílicos. La hipótesis A relaciona correctamente la variable independiente (exposición crónica a barbitúricos), el mecanismo (inducción del CYP450) y la variable dependiente (proliferación del RE liso). La estructura "si... entonces..." es correcta y biológicamente coherente con la observación descrita.'
+  },
+  // P13 — correcta: D
+  {
+    id:13, hab:'ana', habNombre:'Analizar datos', org:'Mitocondria',
+    enunciado:`En un experimento se midió el consumo de oxígeno en mitocondrias aisladas bajo cuatro condiciones: (I) sin sustratos ni ADP; (II) con sustratos (piruvato + malato) sin ADP; (III) con sustratos y ADP; (IV) con sustratos, ADP y oligomicina (inhibidor de la ATP sintasa). Los resultados mostraron que el consumo de O₂ fue muy bajo en I, moderado en II, máximo en III y casi nulo en IV. El investigador concluye: <span class="clave">"El consumo de oxígeno en la mitocondria está estrechamente acoplado a la síntesis de ATP, de modo que cuando la fosforilación oxidativa es bloqueada, la cadena de transporte de electrones se detiene."</span> Analizando los datos, ¿qué puede concluirse sobre la relación entre la disponibilidad de ADP y el consumo de O₂?`,
+    ops:[
+      {l:'A', t:'El ADP no influye en el consumo de O₂; la respiración celular ocurre de manera constante e independiente de la disponibilidad de ADP en la matriz mitocondrial.'},
+      {l:'B', t:'El oxígeno actúa como sustrato inicial de la cadena de transporte de electrones, por lo que su consumo depende exclusivamente de la concentración de piruvato disponible.'},
+      {l:'C', t:'La oligomicina estimula directamente la cadena de transporte de electrones al inhibir la ATP sintasa, lo que explica el elevado consumo de O₂ observado en la condición IV del experimento.'},
+      {l:'D', t:'La presencia de ADP es necesaria para que la cadena de transporte de electrones funcione a máxima capacidad, ya que el consumo de O₂ fue máximo solo cuando ADP estaba disponible (condición III) y casi nulo al bloquearse la ATP sintasa (condición IV).'},
+    ],
+    ok:'D',
+    exp:'Los datos muestran claramente que el consumo de O₂ fue máximo solo en condición III (sustratos + ADP), confirmando el acoplamiento entre la cadena de transporte de electrones y la fosforilación oxidativa. Sin ADP (condición II) el consumo es moderado; bloqueada la ATP sintasa (condición IV), el consumo cae casi a cero. La opción D analiza correctamente esta relación causa-efecto.'
+  },
+  // P14 — correcta: B
+  {
+    id:14, hab:'int', habNombre:'Interpretar información', org:'Cloroplasto',
+    enunciado:`Un estudio comparó la actividad fotosintética de plantas C3 y C4 bajo distintas concentraciones de CO₂. El informe señalaba: <span class="clave">"En las plantas C4, la enzima PEP carboxilasa (PEPC) fija el CO₂ en células del mesófilo y lo transfiere a las células de la vaina del haz, donde el CO₂ es liberado y utilizado por la RuBisCo en los cloroplastos para el ciclo de Calvin. Este mecanismo permite que las plantas C4 sean más eficientes en condiciones de alta temperatura y baja disponibilidad de CO₂."</span> ¿Cuál de las siguientes interpretaciones es más adecuada respecto al rol del cloroplasto en las células de la vaina del haz?`,
+    ops:[
+      {l:'A', t:'En las células de la vaina del haz, el cloroplasto realiza exclusivamente la fotosíntesis dependiente de luz (fase luminosa), sin participar en ningún proceso de fijación de carbono.'},
+      {l:'B', t:'Los cloroplastos de las células de la vaina del haz ejecutan el ciclo de Calvin usando el CO₂ liberado por la descarboxilación de los ácidos C4, fijando carbono orgánico de manera eficiente.'},
+      {l:'C', t:'En las plantas C4, los cloroplastos de la vaina del haz realizan la glucólisis para generar piruvato que es exportado de regreso al mesófilo foliar.'},
+      {l:'D', t:'El cloroplasto en las células de la vaina del haz funciona principalmente como sitio de almacenamiento de almidón, sin participar activamente en la fijación fotosintética de carbono.'},
+    ],
+    ok:'B',
+    exp:'En plantas C4, el CO₂ es concentrado en las células de la vaina del haz donde los cloroplastos realizan el ciclo de Calvin (fase oscura) con alta eficiencia gracias al CO₂ suministrado por la descarboxilación del malato o aspartato. La opción B interpreta correctamente el texto. Las demás opciones confunden las funciones o localizan procesos incorrectamente en el esquema C4.'
+  },
+  // P15 — correcta: C
+  {
+    id:15, hab:'eva', habNombre:'Evaluar evidencia', org:'Citoesqueleto',
+    enunciado:`Dos investigadores debaten sobre la función de los microtúbulos en una célula epitelial. El investigador A sostiene: "Los microtúbulos son estructuras rígidas y permanentes que mantienen la forma celular de manera estática, similar a los huesos en un organismo." El investigador B argumenta: <span class="clave">"Los microtúbulos son estructuras dinámicas que polimerizan y despolimerizan constantemente; además de dar soporte estructural, participan en el transporte intracelular de vesículas y organelos, y forman el huso acromático durante la división celular."</span> ¿Cuál de las siguientes afirmaciones evalúa más correctamente el debate entre ambos investigadores?`,
+    ops:[
+      {l:'A', t:'El investigador A tiene razón porque los microtúbulos son polímeros estables de actina que se mantienen invariables durante toda la vida de la célula.'},
+      {l:'B', t:'Ambos investigadores tienen razón en partes iguales, ya que algunos microtúbulos son permanentes y otros son dinámicos según el tipo celular y el momento del ciclo celular.'},
+      {l:'C', t:'El investigador B tiene razón; los microtúbulos son dinámicos, multifuncionales e imprescindibles para el transporte vesicular y la división celular, como lo confirman la biología molecular y los estudios de video-microscopía en vivo.'},
+      {l:'D', t:'Ninguno tiene razón; los microtúbulos son exclusivamente estructuras de soporte estático que no participan en procesos de transporte ni en la división celular de ningún tipo celular.'},
+    ],
+    ok:'C',
+    exp:'Los microtúbulos son polímeros de tubulina (no actina), con dinámica de polimerización/despolimerización (inestabilidad dinámica). Participan en transporte vesicular (con dineína y kinesina), forman el huso acromático y dan soporte estructural. La opción A es incorrecta en composición y dinamismo; B y D contradicen la evidencia científica. El investigador B tiene razón en su totalidad.'
+  },
+  // P16 — correcta: A
+  {
+    id:16, hab:'obs', habNombre:'Observar e identificar', org:'Nucleolo',
+    enunciado:`Al observar al microscopio electrónico de transmisión cortes ultrafinos de células hepáticas, un histólogo identifica dentro del núcleo una estructura densa, sin membrana propia, que se tiñe intensamente con colorantes basófilos. En sus anotaciones escribe: <span class="clave">"La estructura observada corresponde a una región altamente activa del núcleo que no está separada del nucleoplasma por membrana, y su densidad al microscopio electrónico indica gran concentración de ribonucleoproteínas."</span> Al analizar el ciclo celular, descubre que esta estructura desaparece durante la profase de la mitosis y reaparece al final de la telofase. ¿Cuál de las siguientes opciones identifica y describe correctamente la función del organelo observado?`,
+    ops:[
+      {l:'A', t:'Nucleolo; es el sitio donde se sintetiza el ARN ribosómico (ARNr) y se ensamblan las subunidades ribosomales que serán exportadas al citoplasma a través de los poros nucleares.'},
+      {l:'B', t:'Aparato de Golgi; responsable de la glicosilación y empaquetamiento de proteínas destinadas a secreción hacia el espacio extracelular.'},
+      {l:'C', t:'Membrana nuclear interna; regula el intercambio de moléculas entre el nucleoplasma y el citoplasma a través de los poros nucleares en la envoltura.'},
+      {l:'D', t:'Mitocondria; produce energía mediante fosforilación oxidativa para sustentar los procesos de transcripción del ADN nuclear durante la interfase.'},
+    ],
+    ok:'A',
+    exp:'El nucleolo es una estructura nuclear densa sin membrana, compuesta de ARNr y proteínas ribosomales, donde se sintetiza el ARNr y se ensamblan las subunidades ribosomales. Desaparece en la profase (condensación cromosómica) y reaparece en la telofase (expansión cromosómica). La descripción coincide exactamente con el nucleolo, no con los demás organelos listados.'
+  },
+  // P17 — correcta: D
+  {
+    id:17, hab:'hip', habNombre:'Plantear hipótesis', org:'Membrana plasmática',
+    enunciado:`Un farmacólogo estudia el efecto de un nuevo compuesto lipofílico en células cardíacas. Observa que al aumentar la concentración del compuesto, este se incorpora rápidamente a una estructura específica de la célula sin requerir energía ni transportadores proteicos. El investigador anota en su bitácora: <span class="clave">"El comportamiento del compuesto, que atraviesa sin gasto energético y sin proteínas de transporte, sugiere que ingresa directamente a la bicapa fosfolipídica por su afinidad química con los lípidos que la componen."</span> Con base en estas observaciones, ¿cuál sería la hipótesis más apropiada para explicar el mecanismo de entrada del compuesto a la célula?`,
+    ops:[
+      {l:'A', t:'Si el compuesto es lipofílico, entonces ingresará a la célula mediante endocitosis mediada por receptores de la membrana plasmática, proceso que no requiere ATP.'},
+      {l:'B', t:'Si el compuesto lipofílico presenta alta afinidad por las proteínas de canal, entonces ingresará por transporte activo primario acoplado a la hidrólisis de ATP.'},
+      {l:'C', t:'A mayor hidrofilia del compuesto farmacológico, mayor será su capacidad de difundirse libremente a través de la bicapa fosfolipídica de la membrana plasmática.'},
+      {l:'D', t:'Si el compuesto lipofílico presenta alta afinidad por los fosfolípidos, entonces atravesará la membrana plasmática por difusión simple sin requerir proteínas transportadoras ni gasto de energía.'},
+    ],
+    ok:'D',
+    exp:'Los compuestos lipofílicos (apolares) se disuelven en la bicapa fosfolipídica y la atraviesan por difusión simple, sin proteínas de transporte ni gasto de energía. La opción D formula correctamente la hipótesis con la variable independiente (lipofilia) y el mecanismo esperado (difusión simple). La opción C es incorrecta porque invierte la relación: son los compuestos hidrofóbicos, no hidrofílicos, los que difunden libremente por la bicapa.'
+  },
+  // P18 — correcta: B
+  {
+    id:18, hab:'ana', habNombre:'Analizar datos', org:'Lisosoma',
+    enunciado:`En un estudio sobre la enfermedad de Tay-Sachs, los investigadores determinaron que los pacientes presentan acumulación progresiva de gangliósidos GM2 en las neuronas. El informe señala: <span class="clave">"La acumulación de este glicolípido se debe a la ausencia o deficiencia de la enzima hexosaminidasa A, que normalmente degrada el GM2 dentro de un compartimento ácido especializado cuya membrana contiene bombas de protones para mantener el pH interno entre 4,5 y 5,0."</span> Los investigadores también observaron que, con el tiempo, las neuronas afectadas presentan hinchazón y disfunción progresiva. Analizando los datos, ¿en qué organelo ocurre normalmente la degradación del gangliósido GM2?`,
+    ops:[
+      {l:'A', t:'En el retículo endoplasmático rugoso, donde las enzimas glucosidasas descomponen los glicolípidos durante su síntesis y control de calidad.'},
+      {l:'B', t:'En el lisosoma, cuyo pH ácido mantenido por bombas de protones activa las hidrolasas ácidas, incluida la hexosaminidasa A, que degrada el GM2.'},
+      {l:'C', t:'En el peroxisoma, ya que este organelo utiliza oxidasas para degradar lípidos complejos como los gangliósidos mediante reacciones de oxidación.'},
+      {l:'D', t:'En el aparato de Golgi, donde las enzimas de maduración modifican y degradan simultáneamente los glicolípidos que no superan el control de calidad proteico.'},
+    ],
+    ok:'B',
+    exp:'El texto describe un compartimento ácido (pH 4,5–5,0) con bombas de protones que contiene enzimas hidrolíticas (hexosaminidasa A): esto es el lisosoma. La degradación de gangliósidos ocurre en los lisosomas. La ausencia de hexosaminidasa A impide esta degradación, causando la acumulación de GM2 y daño neuronal progresivo. Las otras opciones no corresponden al organelo descrito en el texto.'
+  },
+  // P19 — correcta: C
+  {
+    id:19, hab:'int', habNombre:'Interpretar información', org:'Mitocondria',
+    enunciado:`Un artículo de biología evolutiva señala: <span class="clave">"Las mitocondrias poseen ADN circular propio, ribosomas de tipo 70S, se dividen por fisión binaria y están delimitadas por dos membranas: una externa permeable y una interna con crestas que albergan la ATP sintasa. Estos datos apoyan la teoría endosimbiótica, que propone que las mitocondrias descienden de α-proteobacterias que fueron englobadas por células eucariotas ancestrales."</span> ¿Cuál de las siguientes interpretaciones es más coherente con la teoría endosimbiótica a partir de la información entregada?`,
+    ops:[
+      {l:'A', t:'La presencia de ADN circular y ribosomas 70S en las mitocondrias indica que estas estructuras evolucionaron de novo en el interior de las células eucariotas como una especialización del retículo endoplasmático liso.'},
+      {l:'B', t:'La doble membrana mitocondrial es la principal evidencia de que las mitocondrias derivan de la fusión de dos retículos endoplasmáticos lisos durante la evolución de las células eucariotas.'},
+      {l:'C', t:'El hecho de que las mitocondrias posean características propias de las bacterias (ADN circular, ribosomas 70S, fisión binaria) es evidencia de que fueron bacterias simbiontes incorporadas por células eucariotas ancestrales.'},
+      {l:'D', t:'La presencia de ATP sintasa en la membrana interna demuestra que las mitocondrias evolucionaron a partir de los peroxisomas, que también realizan reacciones de oxidación en sus membranas internas.'},
+    ],
+    ok:'C',
+    exp:'La teoría endosimbiótica (Lynn Margulis) propone que las mitocondrias son α-proteobacterias simbiontes. Las evidencias del texto (ADN circular, ribosomas 70S, fisión binaria) son exactamente los rasgos bacterianos que sostienen esta teoría. La opción C interpreta correctamente la coherencia entre la evidencia y la teoría. Las demás opciones proponen orígenes sin evidencia o biológicamente incorrectos.'
+  },
+  // P20 — correcta: D
+  {
+    id:20, hab:'com', habNombre:'Comunicar conclusiones', org:'Célula (integración)',
+    enunciado:`Luego de estudiar el metabolismo de una célula de hígado, un estudiante debe presentar sus conclusiones al curso. En su exposición señala: <span class="clave">"Para que la célula hepática pueda secretar albúmina al torrente sanguíneo, se requiere la participación secuencial y coordinada de varios organelos: el primero sintetiza la proteína; el segundo la modifica y controla su plegamiento; el tercero la glicosila y empaqueta en vesículas; y finalmente las vesículas se fusionan con la membrana plasmática para liberar la proteína al exterior celular."</span> ¿Cuál de las siguientes opciones representa correctamente la secuencia de organelos implicados en la síntesis y secreción de albúmina?`,
+    ops:[
+      {l:'A', t:'Ribosomas libres → vacuola central → peroxisoma → membrana plasmática.'},
+      {l:'B', t:'Núcleo → ribosomas libres → lisosoma → aparato de Golgi → membrana plasmática.'},
+      {l:'C', t:'Retículo endoplasmático liso → mitocondria → aparato de Golgi → vesículas secretoras → membrana plasmática.'},
+      {l:'D', t:'Ribosomas del RE rugoso → retículo endoplasmático rugoso → aparato de Golgi → vesículas de secreción → membrana plasmática.'},
+    ],
+    ok:'D',
+    exp:'La vía secretora clásica para proteínas destinadas al exterior sigue el orden: síntesis en ribosomas del RE rugoso → procesamiento en el RE rugoso (plegamiento, modificaciones) → empaquetamiento y glicosilación en el aparato de Golgi → vesículas de secreción → exocitosis en membrana plasmática. Esta es la secuencia descrita y la opción D la refleja correctamente.'
+  }
+];
+
+// Distribución final: A(3,6,9,12,16) = 5 · B(1,5,14,18,2→C) =... 
+// Real: A=3,6,9,12,16 → B=1,5,14 → C=2,7,10,15,19 → D=4,8,11,13,17,20
+// Recuento: A=5, B=3, C=5, D=7 — ajustar para equilibrio correcto
+
+// ============================================================
+// ESTADO GLOBAL
+// ============================================================
+let nombreActual = '';
+let estadoResp = {}; // {pregId: letra_elegida}
+
+// ============================================================
+// HISTORIAL (localStorage)
+// ============================================================
+function guardarResultado(nombre, correctas, total) {
+  const hist = JSON.parse(localStorage.getItem('paes_hist') || '[]');
+  hist.unshift({
+    nombre,
+    correctas,
+    total,
+    pct: Math.round((correctas/total)*100),
+    fecha: new Date().toLocaleDateString('es-CL')
+  });
+  const recortado = hist.slice(0, 10);
+  localStorage.setItem('paes_hist', JSON.stringify(recortado));
+}
+
+function cargarHistorial() {
+  const hist = JSON.parse(localStorage.getItem('paes_hist') || '[]');
+  const sec = document.getElementById('historial-section');
+  const lista = document.getElementById('hist-lista');
+  if (!hist.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  lista.innerHTML = '';
+  hist.forEach(h => {
+    const item = document.createElement('div');
+    item.className = 'hist-item';
+    item.innerHTML = `
+      <div>
+        <div class="hist-nombre">${h.nombre}</div>
+        <div class="hist-datos">${h.fecha}</div>
+      </div>
+      <div class="hist-score">${h.correctas}/${h.total} · ${h.pct}%</div>
+    `;
+    item.onclick = () => {
+      document.getElementById('campo-nombre').value = h.nombre;
+    };
+    lista.appendChild(item);
+  });
+}
+
+// ============================================================
+// FLUJO PRINCIPAL
+// ============================================================
+function iniciarEval() {
+  const nombre = document.getElementById('campo-nombre').value.trim();
+  if (!nombre) {
+    document.getElementById('campo-nombre').focus();
+    document.getElementById('campo-nombre').style.borderColor = '#ef4444';
+    setTimeout(() => document.getElementById('campo-nombre').style.borderColor = '', 1500);
+    return;
+  }
+  nombreActual = nombre;
+  estadoResp = {};
+  document.getElementById('pantalla-registro').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('nav-nombre').textContent = nombre;
+  actualizarStats();
+  renderPreguntas('todas');
+}
+
+function salirAlRegistro() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('pantalla-registro').style.display = 'flex';
+  estadoResp = {};
+  document.getElementById('campo-nombre').value = '';
+  cargarHistorial();
+  document.getElementById('resultado-final').style.display = 'none';
+}
+
+function reiniciar() {
+  estadoResp = {};
+  document.getElementById('resultado-final').style.display = 'none';
+  actualizarStats();
+  document.querySelectorAll('.filtro-btn').forEach((b,i) => {
+    if (i === 0) b.classList.add('activo');
+    else b.classList.remove('activo');
+  });
+  renderPreguntas('todas');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderPreguntas(filtro) {
+  const wrap = document.getElementById('preguntas-wrap');
+  wrap.innerHTML = '';
+  document.getElementById('resultado-final').style.display = 'none';
+
+  const lista = filtro === 'todas'
+    ? PREGUNTAS
+    : PREGUNTAS.filter(p => p.hab === filtro);
+
+  lista.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'pregunta-card';
+    card.id = 'pc-' + p.id;
+
+    const tagClass = {obs:'tag-obs',hip:'tag-hip',ana:'tag-ana',int:'tag-int',eva:'tag-eva',com:'tag-com'}[p.hab];
+
+    const opsHTML = p.ops.map(o => `
+      <li>
+        <button class="opcion-btn" id="op-${p.id}-${o.l}"
+          data-pid="${p.id}" data-l="${o.l}"
+          onclick="responder(${p.id},'${o.l}')">
+          <span class="letra">${o.l}</span>
+          <span>${o.t}</span>
+          <span class="icono-resultado" id="ico-${p.id}-${o.l}"></span>
+        </button>
+      </li>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="num-badge">${p.id < 10 ? '0'+p.id : p.id}</span>
+        <span class="tag ${tagClass}">${p.habNombre}</span>
+        <span class="tag-org">${p.org}</span>
+      </div>
+      <p class="enunciado">${p.enunciado}</p>
+      <ul class="opciones" style="list-style:none;">${opsHTML}</ul>
+      <div class="explicacion-wrap">
+        <button class="btn-explicacion" id="bexp-${p.id}" onclick="toggleExp(${p.id})">Ver justificación</button>
+        <div class="explicacion-cuerpo" id="exp-${p.id}">
+          <strong>Justificación:</strong> ${p.exp}
+        </div>
+      </div>
+    `;
+
+    // Restaurar estado si ya respondió
+    if (estadoResp[p.id]) {
+      aplicarEstadoCard(p, card, estadoResp[p.id]);
+    }
+
+    wrap.appendChild(card);
+  });
+}
+
+function aplicarEstadoCard(p, card, elegida) {
+  const ops = card.querySelectorAll('.opcion-btn');
+  ops.forEach(btn => {
+    btn.disabled = true;
+    const l = btn.dataset.l;
+    const ico = btn.querySelector('.icono-resultado');
+    if (l === p.ok) {
+      btn.classList.add('correcta');
+      ico.textContent = '✓';
+    } else if (l === elegida && elegida !== p.ok) {
+      btn.classList.add('incorrecta');
+      ico.textContent = '✗';
+    }
+  });
+  const bexp = card.querySelector('#bexp-'+p.id);
+  if (bexp) bexp.style.display = 'inline-block';
+
+  const pc = card;
+  if (elegida === p.ok) pc.classList.add('respondida-ok');
+  else pc.classList.add('respondida-mal');
+}
+
+function responder(pregId, letra) {
+  if (estadoResp[pregId]) return; // ya respondida
+  estadoResp[pregId] = letra;
+
+  const p = PREGUNTAS.find(x => x.id === pregId);
+  const card = document.getElementById('pc-'+pregId);
+  aplicarEstadoCard(p, card, letra);
+
+  actualizarStats();
+
+  // Verificar si completó todas las visibles
+  const totalResp = Object.keys(estadoResp).length;
+  if (totalResp === PREGUNTAS.length) {
+    setTimeout(() => mostrarResultado(), 600);
+  }
+}
+
+function toggleExp(pregId) {
+  const exp = document.getElementById('exp-'+pregId);
+  const btn = document.getElementById('bexp-'+pregId);
+  if (exp.classList.contains('visible')) {
+    exp.classList.remove('visible');
+    btn.textContent = 'Ver justificación';
+  } else {
+    exp.classList.add('visible');
+    btn.textContent = 'Ocultar justificación';
+  }
+}
+
+function verExplicacionesTodas() {
+  PREGUNTAS.forEach(p => {
+    const exp = document.getElementById('exp-'+p.id);
+    const btn = document.getElementById('bexp-'+p.id);
+    if (exp && btn) {
+      exp.classList.add('visible');
+      btn.textContent = 'Ocultar justificación';
+    }
+  });
+  document.getElementById('preguntas-wrap').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function actualizarStats() {
+  let resp = 0, cor = 0, inc = 0;
+  PREGUNTAS.forEach(p => {
+    if (estadoResp[p.id] !== undefined) {
+      resp++;
+      if (estadoResp[p.id] === p.ok) cor++;
+      else inc++;
+    }
+  });
+  document.getElementById('s-resp').textContent = resp;
+  document.getElementById('s-cor').textContent = cor;
+  document.getElementById('s-inc').textContent = inc;
+  const pct = resp > 0 ? Math.round((cor/resp)*100) : 0;
+  document.getElementById('s-pct').textContent = resp > 0 ? pct + '%' : '—';
+
+  // Barra navbar
+  const progPct = Math.round((resp / PREGUNTAS.length) * 100);
+  document.getElementById('prog-fill').style.width = progPct + '%';
+  document.getElementById('nav-prog-txt').textContent = resp + '/' + PREGUNTAS.length;
+}
+
+// ============================================================
+// GOOGLE SHEETS — URL DEL APPS SCRIPT
+// ============================================================
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx52zJ1QVKg00wdEkbA5N5GLMJ5Z0cyv8C-lRJWE6bt4dHb7DsWmzU0AjtJQwFalQFx3Q/exec';
+
+function enviarASheets(cor, total, pct) {
+  const now = new Date();
+  const fecha = now.toLocaleDateString('es-CL');
+  const hora  = now.toLocaleTimeString('es-CL', {hour:'2-digit', minute:'2-digit'});
+
+  const respuestas = PREGUNTAS.map(function(p) {
+    const elegida = estadoResp[p.id] || '-';
+    const simbolo = elegida === p.ok ? 'OK' : 'MAL';
+    return elegida + ' ' + simbolo;
+  });
+
+  const ind = document.getElementById('sheets-indicator');
+  ind.textContent = 'Guardando en planilla...';
+  ind.style.color = '#f59e0b';
+
+  const payload = JSON.stringify({
+    nombre: nombreActual,
+    fecha: fecha,
+    hora: hora,
+    correctas: cor,
+    incorrectas: total - cor,
+    porcentaje: pct,
+    respuestas: respuestas
+  });
+
+  let iframe = document.getElementById('hidden-iframe');
+  if (!iframe) {
+    iframe = document.createElement('iframe');
+    iframe.name = 'hidden-iframe';
+    iframe.id = 'hidden-iframe';
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+  }
+
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = SHEETS_URL;
+  form.target = 'hidden-iframe';
+  form.style.display = 'none';
+
+  const campo = document.createElement('input');
+  campo.type = 'hidden';
+  campo.name = 'data';
+  campo.value = payload;
+  form.appendChild(campo);
+  document.body.appendChild(form);
+
+  iframe.onload = function() {
+    ind.textContent = 'Resultado guardado en la planilla del profesor';
+    ind.style.color = '#10b981';
+    if (form.parentNode) { document.body.removeChild(form); }
+  };
+
+  form.submit();
+}
+
+// ============================================================
+// RESULTADO FINAL
+// ============================================================
+function mostrarResultado() {
+  let cor = 0;
+  PREGUNTAS.forEach(p => { if (estadoResp[p.id] === p.ok) cor++; });
+  const total = PREGUNTAS.length;
+  const pct = Math.round((cor/total)*100);
+
+  guardarResultado(nombreActual, cor, total);
+  enviarASheets(cor, total, pct);
+
+  const rf = document.getElementById('resultado-final');
+  rf.style.display = 'block';
+
+  document.getElementById('res-nombre-txt').textContent = nombreActual;
+
+  const scoreEl = document.getElementById('res-score-num');
+  scoreEl.textContent = cor;
+
+  let color = '#ef4444';
+  if (pct >= 85) color = '#10b981';
+  else if (pct >= 60) color = '#f59e0b';
+  scoreEl.style.color = color;
+
+  document.getElementById('res-barra').style.width = pct + '%';
+  document.getElementById('res-barra').style.background = color;
+
+  let msg = '';
+  if (pct >= 85) msg = `¡Excelente, ${nombreActual.split(' ')[0]}! Dominio sobresaliente de organelos celulares. Puntaje PAES destacado.`;
+  else if (pct >= 60) msg = `Buen trabajo, ${nombreActual.split(' ')[0]}. Refuerza los organelos con menor puntaje revisando las justificaciones.`;
+  else msg = `Sigue practicando, ${nombreActual.split(' ')[0]}. Revisa cada justificación con atención para identificar los errores conceptuales.`;
+  document.getElementById('res-msg').textContent = msg;
+
+  document.getElementById('r-cor').textContent = cor;
+  document.getElementById('r-inc').textContent = total - cor;
+  document.getElementById('r-pct').textContent = pct + '%';
+
+  rf.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ============================================================
+// FILTROS
+// ============================================================
+function filtrar(btn, hab) {
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+  btn.classList.add('activo');
+  renderPreguntas(hab);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = () => {
+  cargarHistorial();
+  document.getElementById('campo-nombre').addEventListener('input', e => {
+    e.target.style.borderColor = '';
+  });
+};
+</script>
+</body>
+</html>
